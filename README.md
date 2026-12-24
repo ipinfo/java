@@ -204,6 +204,38 @@ public class Main {
 }
 ```
 
+##### Max API
+
+The library also supports the [Max API](https://ipinfo.io/developers/max-api), which provides all Plus data plus residential proxy detection. Authentication with your token is required. `last_seen` and `percent_days_seen` are not present in every response.
+
+```java
+import io.ipinfo.api.IPinfoMax;
+import io.ipinfo.api.errors.RateLimitedException;
+import io.ipinfo.api.model.IPResponseMax;
+
+public class Main {
+    public static void main(String... args) {
+        IPinfoMax ipInfoMax = new IPinfoMax.Builder()
+                .setToken("YOUR TOKEN")
+                .build();
+
+        try {
+            IPResponseMax response = ipInfoMax.lookupIP("8.8.8.8");
+
+            // Print out the IP
+            System.out.println(response.getIp()); // 8.8.8.8
+
+            // Print out residential proxy info
+            System.out.println(response.getAnonymous().getIsResProxy()); // false
+            System.out.println(response.getAnonymous().getLastSeen()); // null
+            System.out.println(response.getAnonymous().getPercentDaysSeen()); // null
+        } catch (RateLimitedException ex) {
+            // Handle rate limits here.
+        }
+    }
+}
+```
+
 ##### Residential Proxy API
 
 The library also supports the [Residential Proxy API](https://ipinfo.io/developers/residential-proxy-api), which allows you to check if an IP address is a residential proxy. Authentication with your token is required.
